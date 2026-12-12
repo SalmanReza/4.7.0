@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Countdown layout preview</title>
+<link rel="stylesheet" href="src/styles.css">
+<style>
+  body { margin: 0; }
+  .probe-label { color: #a2b0ab; font: 12px/1.4 sans-serif; margin: 1.2rem 0 .4rem; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <p class="probe-label">HOME TICK ROW</p>
+  <article class="live-event" style="width:100%; max-width:none; display:block;">
+    <div class="live-event-tracking">
+      <div class="prayer-parts" id="homeTicks">
+        <button type="button" class="part-tick nafl"><i></i><span>4 before (optional)</span></button>
+        <button type="button" class="part-tick fard"><i></i><span>4 Fard</span></button>
+        <button type="button" class="part-tick sunnah"><i></i><span>2 Sunnah after</span></button>
+        <button type="button" class="part-tick nafl"><i></i><span>2 Nafl</span></button>
+      </div>
+    </div>
+  </article>
+
+  <p class="probe-label">COUNTDOWN WITH PREFERRED TIME</p>
+  <main id="countdownView">
+    <div class="page-cards" id="withBest">
+      <section class="page-card countdown-focus panel" id="eventHero">
+        <div class="cf-left"><div class="eyebrow">PRAYER COUNTDOWN</div><h1>Isha</h1></div>
+        <div class="cf-centre"><div class="countdown-large is-gold" id="countdownLarge">10:04:43</div>
+        <div class="countdown-description" id="countdownDescription">Time remaining</div></div>
+        <div class="countdown-start" id="countdownStart">Begins 6:33 PM · Ends 5:12 AM · Saturday, 12 December 2026</div>
+      </section>
+      <section class="page-card panel" id="bestBlock">
+        <p class="pref-status-label" id="bestLabel">Preferred time remaining:</p>
+        <div class="best-count" id="bestCountdown">02:59:10</div>
+        <p id="bestNote">Preferred before the night is late. The first third of this window is an approximation.</p>
+      </section>
+      <section class="page-card panel event-prayer-card" id="eventPrayerCard">
+        <div id="eventRakahCard">
+          <article class="ref-card">
+            <figure class="ref-quote"><blockquote>Glorify your Lord with praise, and in the hours of the night.</blockquote><figcaption>Qur’an 20:130</figcaption></figure>
+            <h4 class="ref-title">Isha</h4>
+            <div class="ref-practical">
+              <p class="ref-rakahs"><strong>Rak‘ahs:</strong> 4 Sunnah ghayr mu’akkadah + 4 Fard + 2 Sunnah mu’akkadah + 3 Witr wajib</p>
+              <p class="ref-guide">In Hanafi practice, pray four Fard, two regular Sunnah, then three Witr (wajib). The earlier four Sunnah are ghayr mu’akkadah.</p>
+            </div>
+          </article>
+        </div>
+        <div class="event-prayer-divider" aria-hidden="true"></div>
+        <div id="eventCompletionCard">
+          <div class="eyebrow">COMPLETION</div>
+          <h2>Completion & recording</h2>
+          <div class="completion-row">
+            <div class="prayer-parts" id="cdTicks">
+              <button type="button" class="part-tick nafl"><i></i><span>4 before (optional)</span></button>
+              <button type="button" class="part-tick fard"><i></i><span>4 Fard</span></button>
+              <button type="button" class="part-tick sunnah"><i></i><span>2 Sunnah after</span></button>
+              <button type="button" class="part-tick nafl"><i></i><span>2 Nafl</span></button>
+            </div>
+            <div class="completion-actions">
+              <button class="square-button ignore-event" type="button">Ignore</button>
+              <button class="square-button is-complete mark-event-complete" type="button">Mark Complete</button>
+            </div>
+          </div>
+          <p class="muted">No part is recorded yet. Sunnah and Nafl are not assumed.</p>
+        </div>
+      </section>
+      <section class="page-card panel event-timing-card" id="eventTimingCard">
+        <div class="eyebrow">EVENT TIMING</div>
+        <h2>6:33 PM – 5:12 AM</h2>
+        <p>Saturday, 12 December 2026</p>
+        <p class="muted">Times follow the selected calculation profile and madhab.</p>
+      </section>
+    </div>
+  </main>
+
+  <p class="probe-label">COUNTDOWN WITHOUT PREFERRED TIME</p>
+  <main id="countdownView">
+    <div class="page-cards no-best">
+      <section class="page-card countdown-focus panel">
+        <div class="cf-left"><div class="eyebrow">PRAYER COUNTDOWN</div><h1>Dhuhr</h1></div>
+        <div class="cf-centre"><div class="countdown-large">03:12:08</div>
+        <div class="countdown-description">Time remaining</div></div>
+        <div class="countdown-start">Begins 12:04 PM · Ends 3:18 PM · Saturday, 12 December 2026</div>
+      </section>
+      <section class="page-card panel" id="bestBlock" hidden></section>
+      <section class="page-card panel event-prayer-card" id="eventPrayerCard">
+        <div id="eventRakahCard">
+          <article class="ref-card">
+            <figure class="ref-quote"><blockquote>Establish prayer at the decline of the sun until the darkness of the night.</blockquote><figcaption>Qur’an 17:78</figcaption></figure>
+            <h4 class="ref-title">Dhuhr</h4>
+            <div class="ref-practical"><p class="ref-rakahs"><strong>Rak‘ahs:</strong> 4 Sunnah + 4 Fard + 2 Sunnah + 2 Nafl</p></div>
+          </article>
+        </div>
+        <div class="event-prayer-divider"></div>
+        <div id="eventCompletionCard">
+          <div class="eyebrow">COMPLETION</div><h2>Completion & recording</h2>
+          <div class="completion-row">
+            <div class="prayer-parts">
+              <button type="button" class="part-tick sunnah"><i></i><span>4 Sunnah before</span></button>
+              <button type="button" class="part-tick fard"><i></i><span>4 Fard</span></button>
+              <button type="button" class="part-tick sunnah"><i></i><span>2 Sunnah after</span></button>
+              <button type="button" class="part-tick nafl"><i></i><span>2 Nafl</span></button>
+            </div>
+            <div class="completion-actions">
+              <button class="square-button ignore-event" type="button">Ignore</button>
+              <button class="square-button is-complete mark-event-complete" type="button">Mark Complete</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="page-card panel" id="eventTimingCard">
+        <div class="eyebrow">EVENT TIMING</div><h2>12:04 PM – 3:18 PM</h2><p>Saturday, 12 December 2026</p><p class="muted">Times follow the selected calculation profile and madhab.</p>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>
